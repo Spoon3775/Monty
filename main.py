@@ -21,6 +21,7 @@ class MyBot(commands.Bot):
         extensions = (
             "ext.general",
             "ext.misc",
+            "ext.mod",
         )
         for ext in extensions:
             await self.load_extension(ext)
