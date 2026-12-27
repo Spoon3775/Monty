@@ -30,10 +30,13 @@ class MyBot(commands.Bot):
         print("Synced Slash Commands Globally")
 
     async def on_ready(self):
-        print(f"Logged in as {self.user.name}")
+        print(f"Bot started up")
 
 async def main():
     bot = MyBot()
-    await bot.start(os.getenv("TOKEN"))
+    token = os.getenv("TOKEN")
+    if not token:
+        raise RuntimeError("Missing TOKEN in environment")
+    await bot.start(token)
 
 asyncio.run(main())
