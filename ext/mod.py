@@ -36,7 +36,14 @@ class Moderation(commands.Cog): # Bot Moderation commands class
     @commands.has_guild_permissions(ban_members = True)
     @commands.hybrid_command(name = "ban", with_app_command = True)
     async def ban(self, ctx, user : discord.User, *, reason : str):
-        await ctx.guild.ban(user, )
+        await ctx.guild.ban(user, delete_message_seconds = 0, reason = f"{ctx.author}: {reason}")
+
+    @commands.guild_only()
+    @commands.has_guild_permissions(ban_members = True)
+    @commands.hybrid_command(name = "unban", with_app_command = True)
+    async def unban(self, ctx, user : discord.User):
+        return NotImplementedError
+        
     
 async def setup(bot: commands.Bot): # Cog creation 
     await bot.add_cog(Moderation(bot))
